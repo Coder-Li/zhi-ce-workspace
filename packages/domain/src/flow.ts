@@ -10,10 +10,31 @@ export const stepKinds = [
 
 export type StepKind = (typeof stepKinds)[number];
 
+export interface FlowLocator {
+  role?: string;
+  name?: string;
+  selector?: string;
+}
+
+export interface FlowAssertion {
+  type: "textVisible";
+  value: string;
+}
+
+export interface FlowStep {
+  id?: string;
+  kind: StepKind;
+  name?: string;
+  url?: string;
+  locator?: FlowLocator;
+  assertion?: FlowAssertion;
+  value?: string;
+}
+
 export interface Flow {
   id: string;
   name: string;
-  steps: unknown[];
+  steps: FlowStep[];
   createdAt: string;
   updatedAt: string;
 }
