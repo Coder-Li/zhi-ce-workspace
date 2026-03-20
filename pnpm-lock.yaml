@@ -26,9 +26,6 @@ importers:
 
   apps/desktop:
     dependencies:
-      '@zhi-ce/ai-gateway':
-        specifier: workspace:*
-        version: link:../ai-gateway
       '@zhi-ce/domain':
         specifier: workspace:*
         version: link:../../packages/domain

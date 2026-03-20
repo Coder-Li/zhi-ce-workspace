@@ -1,7 +1,4 @@
-import type {
-  FlowDraft,
-  RecordingEvent,
-} from "@zhi-ce/ai-gateway/src/routes/analyzeRecording";
+import type { FlowDraft, RecordingEvent } from "./recordingMapper";
 
 export async function analyzeRecording(
   baseUrl: string,
