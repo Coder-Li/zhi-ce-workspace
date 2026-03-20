@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login Fixture</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 2rem;
+      }
+
+      form {
+        display: grid;
+        gap: 0.75rem;
+        max-width: 20rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Login Fixture</h1>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" aria-label="Username" />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" aria-label="Password" />
+
+      <button id="login-button" type="submit">Login</button>
+    </form>
+
+    <p id="status">Ready</p>
+
+    <script>
+      const form = document.getElementById("login-form");
+      const status = document.getElementById("status");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        status.textContent = "Submitted";
+      });
+    </script>
+  </body>
+</html>

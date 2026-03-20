@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@zhi-ce/domain": "workspace:*",
-    "better-sqlite3": "^12.8.0"
+    "better-sqlite3": "^12.8.0",
+    "playwright-core": "^1.58.2"
   }
 }
