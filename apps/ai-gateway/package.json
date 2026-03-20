@@ -2,5 +2,11 @@
   "name": "@zhi-ce/ai-gateway",
   "private": true,
   "version": "0.0.0",
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "fastify": "^5.8.2"
+  }
 }
