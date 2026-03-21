@@ -281,3 +281,20 @@ The product should be built around one principle:
 Make deterministic, locally maintainable replay real before investing in deeper AI sophistication.
 
 That sequence validates the actual product value instead of only validating that AI can generate plausible output.
+
+## Operator Workflow Notes
+
+The current MVP slices now support the full operator loop at the level needed for milestone verification:
+
+- record browser actions into a readable step timeline
+- edit a single step before replay
+- replay deterministically from a chosen step
+- inspect the failed run evidence and repair guidance
+
+For the current workspace, the operational verification path is:
+
+1. run `pnpm verify`
+2. confirm the desktop package passes recorder, replay, renderer, and repair smoke tests
+3. use the desktop shell terminology in docs and demos: **Start Recording**, **Replay Step**, **Run Status**, and **Repair Suggestion**
+
+The package-level `dev` commands are intentionally lightweight watch loops over the existing test suites. They are useful for iteration on the current MVP slices, but they are not yet a packaged desktop/electron launcher or a full gateway hosting workflow.
