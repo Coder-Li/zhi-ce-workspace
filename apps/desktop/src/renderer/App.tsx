@@ -1,27 +1,84 @@
 import React from "react";
 
+import type { Flow } from "@zhi-ce/domain/src/flow";
+
+import type { DesktopApi } from "../preload/index";
 import { FlowSidebar } from "./features/flows/FlowSidebar";
 import { FlowEditor } from "./features/flows/FlowEditor";
 import { RecordingToolbar } from "./features/recording/RecordingToolbar";
 import { RunPanel } from "./features/runs/RunPanel";
 
-const demoFlow = {
+const DEFAULT_RECORDING_TARGET = "apps/desktop/test-fixtures/login.html";
+
+const demoFlow: Flow = {
+  id: "smoke-login",
+  name: "Smoke Login",
+  createdAt: "2026-03-20T00:00:00.000Z",
+  updatedAt: "2026-03-20T00:00:00.000Z",
   steps: [
     { id: "1", kind: "open", name: "Open Login Page" },
     { id: "2", kind: "input", name: "Fill Username" },
     { id: "3", kind: "click", name: "Click Login" },
-  ] as const,
+  ],
 };
 
-export function App() {
+declare global {
+  interface Window {
+    zhiCe?: DesktopApi;
+  }
+}
+
+export interface AppProps {
+  api?: DesktopApi;
+}
+
+export function App({ api }: AppProps) {
+  const desktopApi = api ?? window.zhiCe;
+  const [flow, setFlow] = React.useState<Flow>(demoFlow);
+  const [isRecording, setIsRecording] = React.useState(false);
+  const [run, setRun] = React.useState<{
+    status: string;
+    failedStepName?: string;
+    failureMessage?: string;
+  }>({
+    status: "idle",
+  });
+
+  async function handleStartRecording() {
+    if (!desktopApi) {
+      setRun({
+        status: "failed",
+        failedStepName: "Recording unavailable",
+        failureMessage: "The desktop bridge is not available in this shell.",
+      });
+      return;
+    }
+
+    setIsRecording(true);
+
+    try {
+      const recordedFlow = await desktopApi.flows.recordFlow(DEFAULT_RECORDING_TARGET);
+
+      React.startTransition(() => {
+        setFlow(recordedFlow);
+        setRun({ status: "idle" });
+      });
+    } catch (error) {
+      setRun({
+        status: "failed",
+        failedStepName: "Recording failed",
+        failureMessage: error instanceof Error ? error.message : String(error),
+      });
+    } finally {
+      setIsRecording(false);
+    }
+  }
+
   return (
     <div style={appStyle}>
       <FlowSidebar
-        flows={[
-          { id: "smoke-login", name: "Smoke Login" },
-          { id: "checkout-happy-path", name: "Checkout Happy Path" },
-        ]}
-        selectedFlowId="smoke-login"
+        flows={[{ id: flow.id, name: flow.name }]}
+        selectedFlowId={flow.id}
       />
 
       <main style={mainStyle}>
@@ -30,18 +87,12 @@ export function App() {
             <p style={heroEyebrowStyle}>Local-first Desktop Runner</p>
             <h1 style={heroTitleStyle}>Deterministic browser replays for non-coding testers</h1>
           </div>
-          <RecordingToolbar />
+          <RecordingToolbar isRecording={isRecording} onStartRecording={handleStartRecording} />
         </header>
 
         <div style={contentGridStyle}>
-          <FlowEditor flow={demoFlow} onReplayStep={() => {}} />
-          <RunPanel
-            run={{
-              status: "failed",
-              failedStepName: "Click Login",
-              failureMessage: "Expected dashboard summary to appear after replay.",
-            }}
-          />
+          <FlowEditor flow={flow} onReplayStep={() => {}} />
+          <RunPanel run={run} />
         </div>
       </main>
     </div>

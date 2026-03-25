@@ -4,10 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "app": "electron-vite dev -- --no-sandbox --disable-setuid-sandbox",
+    "build:app": "electron-vite build",
+    "preview:app": "electron-vite preview -- --no-sandbox --disable-setuid-sandbox",
     "dev": "vitest --watch src",
     "test": "vitest run src",
     "test:e2e": "playwright test"
   },
+  "main": "out/main/index.mjs",
   "dependencies": {
     "@zhi-ce/domain": "workspace:*",
     "better-sqlite3": "^12.8.0",
@@ -16,9 +20,13 @@
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.4",
     "@playwright/test": "^1.58.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
-    "jsdom": "^29.0.1"
+    "electron": "^41.0.3",
+    "electron-vite": "^5.0.0",
+    "jsdom": "^29.0.1",
+    "vite": "^5.4.21"
   }
 }

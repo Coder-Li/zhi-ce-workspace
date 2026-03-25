@@ -2,3 +2,5 @@
 node_modules/
 dist/
 coverage/
+apps/desktop/out/
+apps/desktop/test-results/

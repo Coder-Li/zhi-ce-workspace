@@ -1,6 +1,7 @@
 import { chromium } from "playwright-core";
 
 import type { FlowAssertion, FlowLocator, FlowStep } from "@zhi-ce/domain/src/flow";
+import type { RecordingEvent } from "../recording/recordingTypes";
 
 import {
   recordFixtureFlow,
@@ -18,13 +19,25 @@ export interface ReplayResult {
   steps: ReplayStepResult[];
 }
 
-export async function launchChromiumRuntime() {
+export interface ChromiumRuntime {
+  record(target: string): Promise<RecordingEvent[]>;
+  replay(steps: FlowStep[], options?: { fromStepId?: string }): Promise<ReplayResult>;
+}
+
+export interface ChromiumRuntimeOptions {
+  headless?: boolean;
+}
+
+export async function launchChromiumRuntime(
+  options: ChromiumRuntimeOptions = {},
+): Promise<ChromiumRuntime> {
   const executablePath = await resolveChromiumExecutablePath();
+  const headless = options.headless ?? true;
 
   async function withPage<T>(callback: (page: import("playwright-core").Page) => Promise<T>) {
     const browser = await chromium.launch({
       executablePath,
-      headless: true,
+      headless,
       args: ["--no-sandbox"],
     });
 

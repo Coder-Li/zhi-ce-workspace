@@ -1,15 +1,25 @@
 import React from "react";
 
-export function RecordingToolbar() {
+export interface RecordingToolbarProps {
+  isRecording?: boolean;
+  onStartRecording?: () => void;
+}
+
+export function RecordingToolbar({ isRecording = false, onStartRecording }: RecordingToolbarProps) {
   return (
     <div style={toolbarStyle}>
-      <button type="button" style={{ ...buttonStyle, ...primaryButtonStyle }}>
-        Start Recording
+      <button
+        type="button"
+        disabled={isRecording}
+        onClick={onStartRecording}
+        style={{ ...buttonStyle, ...primaryButtonStyle, ...(isRecording ? disabledButtonStyle : {}) }}
+      >
+        {isRecording ? "Recording..." : "Start Recording"}
       </button>
-      <button type="button" style={buttonStyle}>
+      <button type="button" disabled style={{ ...buttonStyle, ...disabledButtonStyle }}>
         Stop
       </button>
-      <button type="button" style={buttonStyle}>
+      <button type="button" disabled style={{ ...buttonStyle, ...disabledButtonStyle }}>
         Replay All
       </button>
     </div>
@@ -36,4 +46,9 @@ const primaryButtonStyle: React.CSSProperties = {
   background: "#c2472d",
   borderColor: "#c2472d",
   color: "#fffaf2",
+};
+
+const disabledButtonStyle: React.CSSProperties = {
+  cursor: "not-allowed",
+  opacity: 0.7,
 };

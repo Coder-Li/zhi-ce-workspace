@@ -6,6 +6,8 @@ Local-first MVP for turning manual browser testing into editable, replayable det
 
 - `pnpm verify`
   Runs the root workspace-script test, package tests, the `better-sqlite3` rebuild step required by the desktop package, and the current end-to-end repair smoke test.
+- `pnpm app:desktop`
+  Starts the development Electron desktop host so you can open the real shell and manually exercise the current recording/edit/replay loop.
 - `pnpm dev:desktop`
   Starts the desktop package watch loop with `vitest --watch src` so renderer, runtime, recorder, replay, and repair tests rerun as you edit.
 - `pnpm dev:gateway`
@@ -43,5 +45,6 @@ Local-first MVP for turning manual browser testing into editable, replayable det
 ## Current Boundaries
 
 - Verification is the supported way to exercise the MVP slices end to end today.
-- The package-level `dev` commands are watch loops for the existing tests, not a full desktop or gateway production launcher.
+- `pnpm app:desktop` starts a development Electron host, but it is not yet a packaged desktop installer/distribution flow.
+- The package-level `dev` commands remain watch loops for the existing test suites.
 - Desktop verification still requires the `better-sqlite3` rebuild step, which `pnpm verify` already includes.
